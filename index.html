@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /*  */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;            
+        }
+        /*  */
+
+        /* top */
+        .header-edit {}
+        header {
+            display: flex;
+            background: linear-gradient(to top right,#ffffff, #6c757d);
+            width: 100%;
+            height: 280px;
+        }
+        /* TOP按鈕 */
+        .nav-button-edit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #343a40;
+            color: white;
+            width: 100%;
+            position: sticky;
+        }
+        .nav-button {
+            position: relative;
+            font-size: 20px;
+            font-weight: bold;
+            background: #343a40;
+            border: none;
+            color: #ffffff;
+            width: 250px;
+            height: 60px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .nav-button::after {
+            position: absolute;
+            background-color: #ffffff;
+            bottom: 5px;
+            content: "";
+            
+            height: 2px;
+            width: 0;
+            left: 50%;
+
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+        .nav-button:hover::after {width: 80%;}
+        /* TOP按鈕 */
+        /* TOP部分 */
+        
+        /* CONTENT部分 */
+        .card {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            padding: 70px 0;
+            background: white;
+            gap: 60px;
+        }
+
+        .myimg {
+            border-radius: 50%;
+            height: 250px;
+            width: 250px;
+            box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.35);
+            transition: 0.6s;
+            object-fit: cover;
+        }
+        .myimg:hover { transform: scale(1.1); }
+
+        .info-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .name-text {
+            font-size: 40px;
+            font-weight: bold;
+            margin: 0 0 20px 0;
+        }
+
+        /* 進度條動畫 */
+        .skill-charts {
+            display: flex;
+            gap: 25px;
+        }
+
+        .chart-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100px;
+        }
+
+        .circular-chart {
+            width: 90px;
+            height: 90px;
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: #eee;
+            stroke-width: 3.8;
+        }
+
+        .circle {
+            fill: none;
+            stroke-width: 3.8;
+            stroke-linecap: round;
+            stroke: #ff6b6b;
+            stroke-dasharray: 100, 100;
+            stroke-dashoffset: 100;
+            animation: progressAnim 2s ease-out forwards;
+        }
+
+        @keyframes progressAnim {
+            from { stroke-dashoffset: 100; }
+            to { stroke-dashoffset: var(--offset); }
+        }
+
+        .chart-label {
+            font-size: 13px;
+            margin-top: 10px;
+            color: #333;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* 能力卡片 */
+        .sectin-ability {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            gap: 70px;
+            background: #f8f9fa;
+        }
+        .article-card {
+            align-items: center;
+            justify-items: center;
+            
+            background: #e5e5e5;
+            color: #14213d;
+            border-radius: 20px;
+            width: 400px;
+            padding: 20px;
+        }
+        .article-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 0;
+            color: #505050;
+        }
+        .article-line {            
+            border-bottom: 3px solid #505050;
+            width: 90%;
+            margin: 15px 0 25px 0;
+        }
+        .article-list1 {
+            font-size: 18px;
+            text-align: left;
+        }
+        .article-list2 {
+            font-size: 18px;
+            text-align: center;
+        }
+        .card-ex {
+            transition: 0.8s;
+            cursor: pointer;
+        }
+        .card-ex:hover {
+            transform: scale(1.08);
+        }
+        .certification {
+            background: #bebebe;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 18px;
+            margin: 15px;
+            padding-left: 10px;
+            padding-right: 10px;
+            box-shadow: 6px 6px 3px rgba(0, 0, 0, 0.25);
+            transition: 0.3s;
+        }
+        .certification:hover {
+            transform: scale(1.03);
+        }
+        
+        /* 專案以及自學成果 */
+        .section-project1 {
+            display: flex;
+            background: #e9ecef;
+            text-align: center;
+            justify-content: center;
+            padding: 80px;
+            gap: 60px;
+        }
+        .section-project2 {
+            display: flex;
+            background: #ced4da;
+            text-align: center;
+            justify-content: center;
+            padding: 80px;
+            gap: 60px;
+        }
+        .section-project3 {
+            display: flex;
+            background: #6c757d;
+            text-align: center;
+            justify-content: center;
+            padding: 80px;
+            gap: 60px;
+        }
+        .project-picturebox {
+            display: flex;
+            width: 400px;
+            height: 300px;
+            border: 2px solid #14213d;
+            border-radius: 20px;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            box-shadow: -10px 10px 1px rgba(0, 0, 0, 0.3);
+
+            transition: 0.6s;
+        }
+        .project-picturebox:hover {
+            transform: scale(1.05);
+        }
+        .project-h2 {
+            position: relative;
+            text-align: center  ;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .project-h2::after {
+            position: absolute;
+            background-color: black;
+            bottom: 0px;
+            content: "";
+            
+            height: 2px;
+            width: 0;
+            left: 0;
+
+            transition: width 0.3s ease-in-out;
+        }
+        .project-h2:hover::after {width: 100%;}
+
+        /* 參考資料 */
+        .reference-section {
+            text-align: center;
+            padding: 80px 0;
+            background: white;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 400px);
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .grid-item {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            cursor: pointer;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.05);
+            transition: 0.5s;
+        }
+        .grid-item:hover {
+            transform: scale(1.1);
+        }
+
+        .ref-img-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #eee;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            object-fit: contain;
+            background-color: #f0f0f0;
+        }
+        
+        .footer-edit {}
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(to bottom right,#bebebe, #505050);
+            color: #ffffff;
+            height: 80px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP部分 -->
+    <div class="header-edit">
+        <header style="display: flex; flex-direction: column; justify-content: center; padding-left: 100px;">
+            <span style="font-size: 45px; font-weight: bolder; color: #ffffff; line-height: 1.2;">
+                個人網站
+            </span>
+
+            <p style="font-size: 24px; font-weight: bolder; color: #3e3e3e; margin: 5px 0 0 0;">
+                此個人網站不對外公開，也不對外婆開
+            </p>
+        </header>
+    </div>
+    
+    <nav class="nav-button-edit">
+        <a href="#home" class="nav-link"><button class="nav-button">個人首頁</button></a>
+        <a href="#projects" class="nav-link"><button class="nav-button">專案介紹</button></a>
+        <a href="#self-learning" class="nav-link"><button class="nav-button">自學成果</button></a>
+        <a href="#reference" class="nav-link"><button class="nav-button">參考資料</button></a>
+    </nav>
+    <!-- TOP部分 -->
+
+    
+    
+    <!-- CONTENT部分 -->
+    <section class="card" id="home">
+        <img class="myimg" src="image/靠夭天亮了.jpg" title="我要睡了">
+        
+        <div class="info-wrapper">
+            <div class="name-text">李維駿</div>
+            
+            <div class="skill-charts">
+                <div class="chart-item">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" style="--offset: 30;" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="chart-label">前端網頁開發<br>(html/css)</div>
+                </div>
+                
+                <div class="chart-item">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" style="--offset: 45;" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="chart-label">後端網頁<br>(JSP)</div>
+                </div>
+                
+                <div class="chart-item">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" style="--offset: 32;" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="chart-label">程式語言<br>Java</div>
+                </div>
+                
+                <div class="chart-item">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" style="--offset: 38;" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="chart-label">程式語言<br>Python</div>
+                </div>
+            </div>
+            
+            
+        </div>        
+        <p>
+            聯絡方式：<br>
+            Gmail | magicmeijun@gmail.com <br>
+            　IG  | @magicmeijun
+        </p>
+    </section>
+    
+    <section class="sectin-ability">
+        <article class="article-card">
+            <div class="article-title"><h3>個人經歷</h3></div>
+            <div class="article-line"></div>            
+            <div class="article-list1">
+                <p class="card-ex">SET 2024|私立磐石高級中學畢業</p>
+                <p class="card-ex">SET 2024-FEB 2026|靜宜大學資訊管理學系</p>
+                <p class="card-ex">NOV 2025參與Android Studio開發專案</p>
+                <p class="card-ex">FEB 2026-NOW|中原大學資管理學系</p>
+            </div>
+        </article>
+        <article  class="article-card">
+            <div class="article-title"><h3>相關能力 & 證照</h3></div>
+            <div class="article-line"></div>            
+            <div class="article-list2">
+                <div class="certification">TQC Excel專業級</div>
+                <div class="certification">電腦軟體應用 乙級</div>
+                <div class="certification">IDCL 運算思維</div>
+                <div class="certification">IDCL 資訊安全</div>
+                <div class="certification">IDCL 人工智慧</div>
+            </div>
+        </article>
+    </section>    
+
+    <section class="section-project1" id="projects">
+        <div class="project-picturebox"><img style="height: 300px; width: 250px;" src="image\project.png"></div>
+        <div style="padding-left: 40px;">
+            <h2 class="project-h2">參與專案：開發APP</h2>
+            <p>
+            <br>
+            這是我在大二期間完成的課程專題。經由參訪愛心家園的實務觀察<br><br>
+            我們發現身心障礙者對具節奏性的聲音反饋有高度興趣與專注力<br><br>
+            因此，我們使用 Android Studio 開發了這款<span style="white-space: nowrap;">以<span style="color: #c814ad; font-weight: bold;">「聲音」</span>為核心</span>
+            的互動軟體<br><br>
+            專為心障兒童與青年設計，結合音樂觸控與 2D 遊戲元素，提供簡單直觀的操作介面<br><br>
+            協助使用者透過感官互動達到情緒放鬆與紓壓的效果
+            </p>
+        </div>
+    </section>
+    
+    <section class="section-project2">
+        <div style="padding-right: 40px;">
+            <h2 class="project-h2">參與專案：開發APP</h2>
+            <p>
+            <br>
+            本系統在開發過程中，針對操作流暢度與聲音反饋進行了多次迭代與優化<br><br>
+            確保使用者能獲得最穩定的互動體驗<br><br>
+            憑藉著完整的系統架構與具備社會關懷的開發動機<br><br>
+            該專案在期末成果評選中獲得評審高度肯定<br><br>
+            最終在眾多參賽作品中脫穎而出，榮獲 <span style="color: #e2a900; font-weight: bold;">班級專案第一名</span> 的殊榮
+            </p>
+        </div>
+        <div class="project-picturebox"><img style="height: 200px; width: 400px;" src="image\project2.png"></div>
+    </section>
+
+    <section class="section-project3" id="self-learning">
+        <article style="background: white; border-radius: 20px; padding: 50px; gap: 70px; width: 800px;  justify-items: center; display: flex; box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.3);">
+            <div style="padding-right: 40px;">
+                <h2 class="project-h2">自學成果</h2>
+                <p>
+                <strong>課餘延伸實作</strong><br><br>
+                這是我利用課堂所學，並利用課餘時間自主開發的 2D 練習專案
+                玩家需操控角色躲避隨機掉落的隕石，遊戲具備<strong>動態難度機制</strong>
+                挑戰性會隨生存時間增加<br><br>
+                系統內建得分評級機制，未來預計加入道具與連擊系統，進一步豐富遊戲層次
+                </p>
+            </div>
+            <div class="project-picturebox"><img style="height: 200px; width: 400px;" src="image\self-learning.png"></div>
+        </article>
+    </section>
+
+    <section class="reference-section" id="reference">
+        <h1>參考資料</h1>
+        <div class="grid-container">
+            <div class="grid-item" title="Excel專業級"><img class="ref-img-placeholder" src="image\Excel 專業級證照.jpg"><p>TQC / Excel專業級</p></div>
+            <div class="grid-item" title="物聯網智慧應用及技術"><img class="ref-img-placeholder" src="image\物聯網智慧應用及技術.png"><p>TQC / 物聯網智慧應用及技術</p></div>
+            <div class="grid-item" title="乙級證照"><img class="ref-img-placeholder" src="image\乙級證照.jpg"><p>電腦軟體應用 / 乙級證照</p></div>
+            <div class="grid-item" title="ICDL Python運算"><img class="ref-img-placeholder" src="image\ICDLPython運算.png"><p>IDCL / ICDL Python運算</p></div>
+            <div class="grid-item" title="ICDL 資訊安全"><img class="ref-img-placeholder" src="image\ICDL資訊安全.png"><p>IDCL / ICDL 資訊安全</p></div>
+            <div class="grid-item" title="IDCL 人工智慧"><img class="ref-img-placeholder" src="image\IDCL人工智慧.png"><p>IDCL / IDCL 人工智慧</p></div>
+        </div>
+    </section>
+
+    <div class="footer-edit">
+        <footer>
+            <p>@版權資訊</p>
+        </footer>
+    </div>
+
+</body>
+</html>
